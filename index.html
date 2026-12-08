@@ -7,15 +7,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script>
-    <title>Weather App</title>
+    <meta
+      name="description"
+      content="A clean, considered weather forecast for your city."
+    />
+    <title>Weather Desk | Christina Watson</title>
   </head>
   <body>
     <div class="weather-app">
       <header>
+        <a class="brand" href="#" aria-label="Weather Desk home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M7.5 18.5h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6-1.3A4.7 4.7 0 0 0 7.5 18.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">weather<span>desk</span></span>
+        </a>
+        <span class="header-note">A little clarity for your day</span>
         <form class="search-form" id="search-form">
           <input
             type="search"
@@ -23,43 +42,77 @@
             required
             id="search-form-input"
             class="search-form-input"
+            aria-label="Search for a city"
           />
           <input type="submit" value="Search" class="search-form-button" />
         </form>
       </header>
       <main>
-        <div class="weather-app-data">
-          <div>
-            <h1 class="weather-app-city" id="city"></h1>
-            <p class="weather-app-details">
-              <span id="time"></span>,
-              <span id="description"></span>
-              <br />
-              Humidity: <strong id="humidity"></strong>, Wind:
-              <strong id="wind-speed"></strong>
-            </p>
+        <section
+          class="current-weather"
+          aria-label="Current weather"
+          aria-live="polite"
+        >
+          <div class="weather-app-data">
+            <div class="weather-app-copy">
+              <p class="eyebrow"><span class="live-dot"></span> CURRENT WEATHER</p>
+              <h1 class="weather-app-city" id="city"></h1>
+              <p class="weather-app-details">
+                <span id="time"></span>,
+                <span id="description"></span>
+              </p>
+            </div>
+            <div class="weather-app-temperature-container">
+              <div id="icon"></div>
+              <div class="weather-app-temperature" id="temperature"></div>
+              <div class="weather-app-unit">°C</div>
+            </div>
           </div>
-          <div class="weather-app-temperature-container">
-            <div id="icon"></div>
-            <div class="weather-app-temperature" id="temperature"></div>
-            <div class="weather-app-unit">°C</div>
+          <div class="weather-highlights">
+            <div class="highlight">
+              <span class="highlight-label">HUMIDITY</span>
+              <span class="highlight-value"><strong id="humidity"></strong></span>
+            </div>
+            <div class="highlight">
+              <span class="highlight-label">WIND</span>
+              <span class="highlight-value"><strong id="wind-speed"></strong></span>
+            </div>
           </div>
-        </div>
-        <div class="weather-forecast" id="weather-forecast"></div>
+        </section>
+        <section class="forecast-section" aria-labelledby="forecast-heading">
+          <div class="forecast-heading">
+            <div>
+              <p class="eyebrow">PLAN AHEAD</p>
+              <h2 id="forecast-heading">The week ahead</h2>
+            </div>
+            <span class="forecast-note">5-day forecast</span>
+          </div>
+          <div class="weather-forecast" id="weather-forecast"></div>
+        </section>
       </main>
       <footer>
-        Built by
-        <a href="https://github.com/depenhac-crypto/" target="_blank"
-          >Christina Watson</a
-        >, open-sourced on
-        <a
-          href="https://github.com/depenhac-crypto/weather-project"
-          target="_blank"
-          >GitHub</a
+        <span>Designed &amp; built by
+          <a
+            href="https://github.com/depenhac-crypto/"
+            target="_blank"
+            rel="noreferrer"
+            >Christina Watson</a
+          ></span
         >
-        and hosted on
-        <a href="https://weather-app-cdp.netlify.app/" target="_blank"
-          >Netlify</a
+        <span class="footer-links">Open source on
+          <a
+            href="https://github.com/depenhac-crypto/weather-project"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub</a
+          >
+          <span class="footer-separator">·</span> Hosted on
+          <a
+            href="https://weather-app-cdp.netlify.app/"
+            target="_blank"
+            rel="noreferrer"
+            >Netlify</a
+          ></span
         >
       </footer>
     </div>
